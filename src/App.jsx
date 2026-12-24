@@ -4,6 +4,8 @@ import AboutMe from "./components/AboutMe.jsx";
 import Skills from "./components/Skills.jsx";
 import Experience from "./components/Experience.jsx";
 import Projects from "./components/Projects.jsx";
+import Certifications from "./components/Certifications.jsx";
+import Education from "./components/Education.jsx";
 
 const App = () => {
 
@@ -16,6 +18,8 @@ const App = () => {
         <Skills />
         <Experience />
         <Projects />
+        <Certifications />
+        <Education />
       </main>
     </>
   )
