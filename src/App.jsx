@@ -6,6 +6,8 @@ import Experience from "./components/Experience.jsx";
 import Projects from "./components/Projects.jsx";
 import Certifications from "./components/Certifications.jsx";
 import Education from "./components/Education.jsx";
+import Contact from "./components/Contact.jsx";
+import Footer from "./components/Footer.jsx";
 
 const App = () => {
 
@@ -20,6 +22,8 @@ const App = () => {
         <Projects />
         <Certifications />
         <Education />
+        <Contact/>
+        <Footer/>
       </main>
     </>
   )
