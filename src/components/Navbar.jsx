@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -10,15 +10,39 @@ const navLinks = [
     { name: "Experience", href: "#experience" },
     { name: "Projects", href: "#projects" },
     { name: "Certifications", href: "#certifications" },
-    { name : "Education", href: "#education"},
+    { name: "Education", href: "#education" },
     { name: "Contact", href: "#contact" },
-    
 ];
 
 const Navbar = () => {
     const [menuOpen, setMenuOpen] = useState(false);
+    const [activeSection, setActiveSection] = useState("home");
 
     const closeMenu = () => setMenuOpen(false);
+
+    useEffect(() => {
+        const sections = navLinks
+            .map((link) => document.querySelector(link.href))
+            .filter(Boolean);
+
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        setActiveSection(entry.target.id);
+                    }
+                });
+            },
+            {
+                rootMargin: "-30% 0px -60% 0px",
+                threshold: 0,
+            }
+        );
+
+        sections.forEach((section) => observer.observe(section));
+
+        return () => observer.disconnect();
+    }, []);
 
     return (
         <header className="fixed left-0 top-0 z-50 w-full border-b border-white/[0.06] bg-[#09090f]/80 backdrop-blur-xl">
@@ -37,22 +61,36 @@ const Navbar = () => {
 
                 {/* Desktop Navigation */}
                 <div className="hidden items-center gap-7 lg:flex">
-                    {navLinks.map((link, index) => (
-                        <a
-                            key={link.name}
-                            href={link.href}
-                            className={`relative text-sm font-medium transition-colors duration-300 ${index === 0
-                                    ? "text-violet-400"
-                                    : "text-gray-400 hover:text-white"
-                                }`}
-                        >
-                            {link.name}
+                    {navLinks.map((link) => {
+                        const isActive =
+                            activeSection === link.href.substring(1);
 
-                            {index === 0 && (
-                                <span className="absolute -bottom-2 left-0 h-[2px] w-full rounded-full bg-violet-500" />
-                            )}
-                        </a>
-                    ))}
+                        return (
+                            <a
+                                key={link.name}
+                                href={link.href}
+                                className={`relative text-sm font-medium transition-colors duration-300 ${
+                                    isActive
+                                        ? "text-violet-400"
+                                        : "text-gray-400 hover:text-white"
+                                }`}
+                            >
+                                {link.name}
+
+                                {isActive && (
+                                    <motion.span
+                                        layoutId="activeNavIndicator"
+                                        className="absolute -bottom-2 left-0 h-[2px] w-full rounded-full bg-violet-500"
+                                        transition={{
+                                            type: "spring",
+                                            stiffness: 380,
+                                            damping: 30,
+                                        }}
+                                    />
+                                )}
+                            </a>
+                        );
+                    })}
                 </div>
 
                 {/* Desktop CTA */}
@@ -88,19 +126,25 @@ const Navbar = () => {
                     >
                         <div className="mx-auto flex max-w-7xl flex-col gap-1 px-6 py-5 sm:px-10">
 
-                            {navLinks.map((link, index) => (
-                                <a
-                                    key={link.name}
-                                    href={link.href}
-                                    onClick={closeMenu}
-                                    className={`rounded-lg px-4 py-3 text-sm font-medium transition-all duration-200 ${index === 0
-                                            ? "bg-violet-500/10 text-violet-400"
-                                            : "text-gray-400 hover:bg-white/[0.04] hover:text-white"
+                            {navLinks.map((link) => {
+                                const isActive =
+                                    activeSection === link.href.substring(1);
+
+                                return (
+                                    <a
+                                        key={link.name}
+                                        href={link.href}
+                                        onClick={closeMenu}
+                                        className={`rounded-lg px-4 py-3 text-sm font-medium transition-all duration-200 ${
+                                            isActive
+                                                ? "bg-violet-500/10 text-violet-400"
+                                                : "text-gray-400 hover:bg-white/[0.04] hover:text-white"
                                         }`}
-                                >
-                                    {link.name}
-                                </a>
-                            ))}
+                                    >
+                                        {link.name}
+                                    </a>
+                                );
+                            })}
 
                             <a
                                 href="#contact"
