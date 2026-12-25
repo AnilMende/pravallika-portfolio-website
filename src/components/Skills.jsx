@@ -1,62 +1,84 @@
 
 import { motion } from "framer-motion";
 import {
+  Code2,
   Monitor,
   Server,
   Database,
+  GitBranch,
   Wrench,
-  Sparkles,
 } from "lucide-react";
 
 const skillCategories = [
+  {
+    title: "Programming Languages",
+    icon: Code2,
+    skills: [
+      "Java",
+      "JavaScript (ES6+)",
+      "TypeScript",
+      "Python",
+      "C",
+    ],
+  },
   {
     title: "Frontend Development",
     icon: Monitor,
     skills: [
       "React.js",
-      "TypeScript",
-      "JavaScript",
       "Redux Toolkit",
       "Context API",
+      "React Hooks",
+      "React Router",
       "HTML5",
       "CSS3",
       "SCSS",
       "Material UI",
+      "Bootstrap",
       "Vite",
-      "Micro Frontends",
     ],
   },
   {
     title: "Backend Development",
     icon: Server,
     skills: [
-      "Java",
       "Spring Boot",
       "Spring Framework",
+      "Spring Security",
       "Spring Data JPA",
       "Hibernate",
       "REST APIs",
       "GraphQL",
-      "Spring Security",
-      "JWT",
+      "JWT Authentication",
       "Okta",
     ],
   },
   {
-    title: "Database & Graph Technologies",
+    title: "Databases & Graph Technologies",
     icon: Database,
     skills: [
       "MySQL",
       "PostgreSQL",
       "MongoDB",
-      "H2",
-      "SQL",
+      "H2 Database",
       "Neo4j",
       "KeyLines",
     ],
   },
   {
-    title: "Tools, Testing & Practices",
+    title: "Architecture & Core Concepts",
+    icon: GitBranch,
+    skills: [
+      "Micro Frontend Architecture",
+      "MVC Architecture",
+      "Object-Oriented Programming",
+      "Data Structures & Algorithms",
+      "Graph Visualization",
+      "Agile Development",
+    ],
+  },
+  {
+    title: "Tools & Testing",
     icon: Wrench,
     skills: [
       "Git",
@@ -68,12 +90,6 @@ const skillCategories = [
       "JUnit",
       "Jest",
       "React Testing Library",
-      "Data Structures & Algorithms",
-      "OOP",
-      "Agile / Scrum",
-      "Code Reviews",
-      "Performance Optimization",
-      "Cross-Browser Compatibility",
     ],
   },
 ];
@@ -98,7 +114,8 @@ const Skills = () => {
           className="mb-16 text-center"
         >
           <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-violet-400/20 bg-violet-500/10 px-4 py-2">
-            <Sparkles size={15} className="text-violet-400" />
+            <Code2 size={15} className="text-violet-400" />
+
             <span className="text-xs font-medium tracking-wider text-violet-300">
               MY TECH STACK
             </span>
@@ -158,13 +175,12 @@ const Skills = () => {
                       className="inline-flex items-center gap-2 rounded-full border border-white/[0.07] bg-white/[0.035] px-3.5 py-2 text-sm text-gray-300 transition-all duration-300 hover:border-violet-400/40 hover:bg-violet-500/10 hover:text-violet-200"
                     >
                       <span
-                        className={`h-1.5 w-1.5 rounded-full ${
-                          skillIndex % 3 === 0
+                        className={`h-1.5 w-1.5 rounded-full ${skillIndex % 3 === 0
                             ? "bg-violet-400"
                             : skillIndex % 3 === 1
-                            ? "bg-purple-300"
-                            : "bg-indigo-400"
-                        }`}
+                              ? "bg-purple-300"
+                              : "bg-indigo-400"
+                          }`}
                       />
 
                       {skill}
@@ -183,3 +199,4 @@ const Skills = () => {
 };
 
 export default Skills;
+
