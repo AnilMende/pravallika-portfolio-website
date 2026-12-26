@@ -126,7 +126,7 @@ const AboutMe = () => {
 
                         {/* Bottom expertise tags */}
                         <div className="mt-8 flex flex-wrap gap-3">
-                            {["Java", "Spring Boot", "React.js", "TypeScript", "REST APIs", "GraphQL"].map(
+                            {["Java", "Spring Boot", "React.js", "TypeScript", "REST APIs"].map(
                                 (skill) => (
                                     <span
                                         key={skill}

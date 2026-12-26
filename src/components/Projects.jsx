@@ -29,12 +29,14 @@ const projects = [
     overview:
       "Contributing to the client implementation and enhancement of the platform, working across frontend development, backend services, graph visualization and authentication integration.",
     highlights: [
-      "Developing responsive frontend functionalities using React.js, TypeScript and Material UI.",
-      "Building backend functionalities and RESTful APIs using Java and Spring Boot.",
-      "Developing interactive graph visualization features using KeyLines.",
-      "Integrating graph components with backend responses to display connected entities and investigation data.",
-      "Supporting Micro Frontend modules for AML, Fraud, KYC and shared UI.",
-      "Working on authentication integration using Okta and improving code quality through SonarQube.",
+      "Contributing to the development and client implementation of an enterprise fraud knowledge platform for Citizens Bank, building on the product initially developed at DataEconomy.",
+      "Developing frontend functionalities using ReactJS, TypeScript, JavaScript, HTML5, CSS3, SCSS, and Material UI, while enhancing existing application screens and usability.",
+      "Developing backend functionalities using Java and Spring Boot, implementing RESTful APIs, business logic, and database interactions with Spring Data JPA and Hibernate.",
+      "Developing interactive graph visualization features using KeyLines, enabling users to explore relationships and investigate connected entities through visual representations.",
+      "Integrating graph visualization components with backend API responses to dynamically display investigation data and graph structures.",
+      "Working on Micro Frontend architecture, supporting the integration of AML, Fraud, KYC, and shared UI modules.",
+      "Implementing authentication and access-related integration using Okta, while handling API responses, validations, and dynamic data rendering.",
+      "Resolving UI and integration defects, improving application usability, addressing SonarQube code quality issues, and collaborating with team members on client requirements and application demonstrations."
     ],
     technologies: [
       "React.js",
@@ -71,13 +73,15 @@ const projects = [
     overview:
       "Contributed to building application modules and reusable components, integrating frontend and backend services, and developing interactive investigation workflows.",
     highlights: [
-      "Developed application screens and reusable frontend components using React.js and TypeScript.",
-      "Integrated frontend modules with backend services using REST APIs and GraphQL.",
-      "Implemented backend functionalities and CRUD operations using Java and Spring Boot.",
-      "Followed Controller-Service-Repository architecture with Spring Data JPA and Hibernate.",
-      "Worked with SQL and database operations to support application functionalities.",
-      "Developed graph visualization and investigation workflows using KeyLines.",
-      "Participated in debugging, code reviews, testing and application improvements.",
+      "Contributed to developing an enterprise fraud knowledge and investigation platform using ReactJS, TypeScript, Java, and Spring Boot.",
+      "Developed application screens and reusable frontend components using ReactJS, TypeScript, JavaScript, HTML5, CSS3, SCSS, and Material UI, improving maintainability and consistency across modules.",
+      "Integrated frontend modules with backend services using REST APIs, handling API responses and dynamic data rendering.",
+      "Developed backend functionalities using Java and Spring Boot, implementing REST APIs and CRUD operations.",
+      "Followed Controller-Service-Repository architecture and worked with Spring Data JPA and Hibernate for database interactions and data management using SQL.",
+      "Developed interactive graph visualization features and investigation workflows using KeyLines.",
+      "Participated in debugging, resolving UI and integration issues, and improving application performance.",
+      "Collaborated with team members on requirements and feature development, participating in code reviews, testing, and product demonstrations throughout the development lifecycle."
+      
     ],
     technologies: [
       "React.js",
@@ -85,7 +89,6 @@ const projects = [
       "JavaScript",
       "Java",
       "Spring Boot",
-      "GraphQL",
       "REST APIs",
       "Spring Data JPA",
       "Hibernate",
@@ -95,7 +98,7 @@ const projects = [
     ],
     capabilities: [
       "Reusable Components",
-      "REST & GraphQL",
+      "REST",
       "CRUD Operations",
       "Graph Workflows",
     ],
@@ -134,12 +137,12 @@ const ProjectVisual = ({ featured }) => {
                 className="absolute inset-0 h-full w-full"
                 fill="none"
               >
-                <path d="M160 80 L65 35" stroke="#8B5CF6" strokeWidth="1.5" opacity=".6"/>
-                <path d="M160 80 L255 35" stroke="#8B5CF6" strokeWidth="1.5" opacity=".6"/>
-                <path d="M160 80 L65 130" stroke="#8B5CF6" strokeWidth="1.5" opacity=".6"/>
-                <path d="M160 80 L255 130" stroke="#8B5CF6" strokeWidth="1.5" opacity=".6"/>
-                <path d="M65 35 L255 35" stroke="#64748B" strokeWidth="1" opacity=".4"/>
-                <path d="M65 130 L255 130" stroke="#64748B" strokeWidth="1" opacity=".4"/>
+                <path d="M160 80 L65 35" stroke="#8B5CF6" strokeWidth="1.5" opacity=".6" />
+                <path d="M160 80 L255 35" stroke="#8B5CF6" strokeWidth="1.5" opacity=".6" />
+                <path d="M160 80 L65 130" stroke="#8B5CF6" strokeWidth="1.5" opacity=".6" />
+                <path d="M160 80 L255 130" stroke="#8B5CF6" strokeWidth="1.5" opacity=".6" />
+                <path d="M65 35 L255 35" stroke="#64748B" strokeWidth="1" opacity=".4" />
+                <path d="M65 130 L255 130" stroke="#64748B" strokeWidth="1" opacity=".4" />
               </svg>
 
               <div className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-violet-300/50 bg-violet-500/20 shadow-[0_0_25px_rgba(139,92,246,0.25)]">
@@ -352,9 +355,8 @@ const Projects = () => {
 
                       <ChevronDown
                         size={17}
-                        className={`transition-transform duration-300 ${
-                          isExpanded ? "rotate-180" : ""
-                        }`}
+                        className={`transition-transform duration-300 ${isExpanded ? "rotate-180" : ""
+                          }`}
                       />
                     </button>
                   </div>

@@ -48,7 +48,6 @@ const skillCategories = [
       "Spring Data JPA",
       "Hibernate",
       "REST APIs",
-      "GraphQL",
       "JWT Authentication",
       "Okta",
     ],
