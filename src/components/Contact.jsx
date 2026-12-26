@@ -11,8 +11,8 @@ const contactDetails = [
     {
         number: "01",
         label: "EMAIL",
-        value: "pravallikakonna95@gmail.com",
-        href: "mailto:pravallikakonna95@gmail.com",
+        value: "konnapravallika25@gmail.com",
+        href: "mailto:konnapravallika25@gmail.com",
         icon: Mail,
         external: false,
     },

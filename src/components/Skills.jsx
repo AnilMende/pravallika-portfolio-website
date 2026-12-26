@@ -60,7 +60,6 @@ const skillCategories = [
       "PostgreSQL",
       "MongoDB",
       "H2 Database",
-      "Neo4j",
       "KeyLines",
     ],
   },

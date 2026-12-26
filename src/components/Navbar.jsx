@@ -1,5 +1,5 @@
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -18,7 +18,8 @@ const Navbar = () => {
     const [menuOpen, setMenuOpen] = useState(false);
     const [activeSection, setActiveSection] = useState("home");
 
-    const closeMenu = () => setMenuOpen(false);
+    // Stores the section to scroll to after the mobile menu closes
+    const pendingSection = useRef(null);
 
     useEffect(() => {
         const sections = navLinks
@@ -27,11 +28,16 @@ const Navbar = () => {
 
         const observer = new IntersectionObserver(
             (entries) => {
-                entries.forEach((entry) => {
-                    if (entry.isIntersecting) {
-                        setActiveSection(entry.target.id);
-                    }
-                });
+                const visibleSections = entries
+                    .filter((entry) => entry.isIntersecting)
+                    .sort(
+                        (a, b) =>
+                            a.boundingClientRect.top - b.boundingClientRect.top
+                    );
+
+                if (visibleSections.length > 0) {
+                    setActiveSection(visibleSections[0].target.id);
+                }
             },
             {
                 rootMargin: "-30% 0px -60% 0px",
@@ -44,6 +50,39 @@ const Navbar = () => {
         return () => observer.disconnect();
     }, []);
 
+    const scrollToSection = (href) => {
+        const sectionId = href.substring(1);
+        const targetSection = document.getElementById(sectionId);
+
+        if (!targetSection) return;
+
+        setActiveSection(sectionId);
+        targetSection.scrollIntoView({
+            behavior: "smooth",
+            block: "start",
+        });
+        window.history.pushState(null, "", href);
+    };
+
+    const handleNavigation = (e, href) => {
+        e.preventDefault();
+
+        if (menuOpen) {
+            // Close the menu first, then scroll
+            pendingSection.current = href;
+            setMenuOpen(false);
+        } else {
+            scrollToSection(href);
+        }
+    };
+
+    const handleMenuClosed = () => {
+        if (!pendingSection.current) return;
+
+        scrollToSection(pendingSection.current);
+        pendingSection.current = null;
+    };
+
     return (
         <header className="fixed left-0 top-0 z-50 w-full border-b border-white/[0.06] bg-[#09090f]/80 backdrop-blur-xl">
 
@@ -52,11 +91,10 @@ const Navbar = () => {
                 {/* Logo */}
                 <a
                     href="#home"
-                    onClick={closeMenu}
+                    onClick={(e) => handleNavigation(e, "#home")}
                     className="text-2xl font-bold tracking-tight text-white"
                 >
-                    Pravallika
-                    <span className="text-violet-400">.</span>
+                    PravallikaKonna
                 </a>
 
                 {/* Desktop Navigation */}
@@ -69,11 +107,10 @@ const Navbar = () => {
                             <a
                                 key={link.name}
                                 href={link.href}
-                                className={`relative text-sm font-medium transition-colors duration-300 ${
-                                    isActive
-                                        ? "text-violet-400"
-                                        : "text-gray-400 hover:text-white"
-                                }`}
+                                className={`relative text-sm font-medium transition-colors duration-300 ${isActive
+                                    ? "text-violet-400"
+                                    : "text-gray-400 hover:text-white"
+                                    }`}
                             >
                                 {link.name}
 
@@ -104,6 +141,7 @@ const Navbar = () => {
 
                 {/* Mobile Menu Button */}
                 <button
+                    type="button"
                     onClick={() => setMenuOpen(!menuOpen)}
                     aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
                     aria-expanded={menuOpen}
@@ -115,7 +153,7 @@ const Navbar = () => {
             </nav>
 
             {/* Mobile Navigation */}
-            <AnimatePresence>
+            <AnimatePresence onExitComplete={handleMenuClosed}>
                 {menuOpen && (
                     <motion.div
                         initial={{ opacity: 0, height: 0 }}
@@ -124,7 +162,8 @@ const Navbar = () => {
                         transition={{ duration: 0.25 }}
                         className="overflow-hidden border-t border-white/[0.06] bg-[#0d0b15] lg:hidden"
                     >
-                        <div className="mx-auto flex max-w-7xl flex-col gap-1 px-6 py-5 sm:px-10">
+                        {/* Scrolls if the menu is taller than the screen */}
+                        <div className="mx-auto flex max-h-[calc(100dvh-5rem)] max-w-7xl flex-col gap-1 overflow-y-auto px-6 py-5 sm:px-10">
 
                             {navLinks.map((link) => {
                                 const isActive =
@@ -134,12 +173,11 @@ const Navbar = () => {
                                     <a
                                         key={link.name}
                                         href={link.href}
-                                        onClick={closeMenu}
-                                        className={`rounded-lg px-4 py-3 text-sm font-medium transition-all duration-200 ${
-                                            isActive
-                                                ? "bg-violet-500/10 text-violet-400"
-                                                : "text-gray-400 hover:bg-white/[0.04] hover:text-white"
-                                        }`}
+                                        onClick={(e) => handleNavigation(e, link.href)}
+                                        className={`shrink-0 rounded-lg px-4 py-3 text-sm font-medium transition-all duration-200 ${isActive
+                                            ? "bg-violet-500/10 text-violet-400"
+                                            : "text-gray-400 hover:bg-white/[0.04] hover:text-white"
+                                            }`}
                                     >
                                         {link.name}
                                     </a>
@@ -148,8 +186,8 @@ const Navbar = () => {
 
                             <a
                                 href="#contact"
-                                onClick={closeMenu}
-                                className="mt-3 flex items-center justify-center gap-2 rounded-xl bg-violet-600 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-violet-500"
+                                onClick={(e) => handleNavigation(e, "#contact")}
+                                className="mt-3 flex shrink-0 items-center justify-center gap-2 rounded-xl bg-violet-600 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-violet-500"
                             >
                                 Let's Connect
                                 <ArrowUpRight size={16} />

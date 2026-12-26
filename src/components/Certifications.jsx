@@ -14,17 +14,6 @@ import {
 const certifications = [
     {
         id: 1,
-        title: "Neo4j Certified Professional",
-        issuer: "Neo4j GraphAcademy",
-        category: "Graph Database",
-        icon: Network,
-        description:
-            "Professional certification demonstrating knowledge of graph databases and the Neo4j ecosystem.",
-        accent: "from-violet-500/20 to-indigo-500/5",
-        tags: ["Neo4j", "Graph Database"],
-    },
-    {
-        id: 2,
         title: "Frontend Developer",
         issuer: "HackerRank",
         category: "Frontend Development",
@@ -35,7 +24,7 @@ const certifications = [
         tags: ["Frontend", "Web Development"],
     },
     {
-        id: 3,
+        id: 2,
         title: "SQL",
         issuer: "HackerRank",
         category: "Database",
@@ -46,7 +35,7 @@ const certifications = [
         tags: ["SQL", "Database"],
     },
     {
-        id: 4,
+        id: 3,
         title: "Java Programming",
         issuer: "Simplilearn",
         category: "Programming",
@@ -57,7 +46,7 @@ const certifications = [
         tags: ["Java", "Programming"],
     },
     {
-        id: 5,
+        id: 4,
         title: "HTML, CSS, and JavaScript",
         issuer: "Coursera",
         category: "Web Development",
