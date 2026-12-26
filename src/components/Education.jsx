@@ -14,7 +14,7 @@ const education = {
   specialization: "Computer Science and Engineering",
   institution: "Rajiv Gandhi University of Knowledge Technologies",
   shortName: "RGUKT",
-  duration: "2019 – 2023",
+  duration: "2020 – 2024",
   location: "Srikakulam, Andhra Pradesh",
   cgpa: "8.5",
 };
